@@ -18,6 +18,12 @@ if (LINE.includes("\n") || LINE.trim() !== LINE) {
 const wordCount = LINE.split(/\s+/).length;
 console.log(`Gate check passed: ${LINE.length} chars, ${wordCount} words.`);
 
+// The formula must demand proof: all four gates, reported honestly.
+for (const required of ["strict mode", "tsc --noEmit", "all four pass"]) {
+  if (!LINE.includes(required)) throw new Error(`formula is missing ${required}`);
+}
+console.log("Formula check passed: strict, typed, gated, reported.");
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
 chmodSync("/output/entry.txt", 0o644);
